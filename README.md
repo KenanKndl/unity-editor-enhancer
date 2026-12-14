@@ -18,8 +18,15 @@ Quality-of-life extensions for the Unity Project and Hierarchy windows: folder/G
 - Pin bar for quickly jumping to frequently used GameObjects
 
 **Main toolbar** (Unity 6.3+)
+- Menus moved onto the toolbar with centred Play/Pause/Step, and optional window buttons for a
+  single top bar (Windows)
+- Extra spacing between the toolbar and the panels below
 - Time Scale control docked next to Play/Pause/Step, with a slider, exact numeric entry, and
   speed presets
+
+**Inspector and windows**
+- Transform Inspector that colors only the axes you changed
+- Dark window title bars and drop-down menus (Windows)
 
 **Scenes**
 - Scene favorites, custom scene ordering, and a quick-switch popup
@@ -35,7 +42,7 @@ https://github.com/KenanKndl/unity-editor-enhancer.git
 To pin a specific version, append the release tag:
 
 ```
-https://github.com/KenanKndl/unity-editor-enhancer.git#v0.3.0
+https://github.com/KenanKndl/unity-editor-enhancer.git#v0.4.0
 ```
 
 ## Updating

@@ -5,6 +5,23 @@ All notable changes to this package are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.0]
+
+### Added
+- **Single top bar** (Windows, Unity 6.3+): the File, Edit, Assets... menus now sit on Unity's main
+  toolbar, with Play/Pause/Step centred
+- **Window Buttons in Toolbar** (Windows, Unity 6.3+, off by default): removes the Windows title bar
+  and puts minimize, maximize and close on the toolbar
+- **Toolbar Spacing** (Unity 6.3+): a little more room between the toolbar and the panels below
+- **Dark window title bars** and drop-down menus on Windows, following Unity's theme
+- **Transform Inspector**: an axis is shown in its color only when its value differs from the default
+- A **Window** tab in the Color Palette Inspector for these options, also available under
+  **Tools > LenzDev > Editor Enhancer**
+
+### Changed
+- The Color Palette asset is now created from **Create > LenzDev > Editor Enhancer > Color Palette**,
+  matching the package's other menus (was **Create > Editor Customizer > Color Palette**)
+
 ## [0.3.1]
 
 ### Fixed
