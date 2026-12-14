@@ -206,7 +206,7 @@ namespace LenzDev.EditorCustomizer
         private static void WarnNoPalette()
         {
             Debug.LogWarning("No ColorPaletteAsset was found in the project. " +
-                              "Create one first via 'Create > Editor Customizer > Color Palette'.");
+                              "Create one first via 'Create > LenzDev > Editor Enhancer > Color Palette'.");
         }
 
         private static ColorPaletteAsset FindPalette() => ColorPaletteSettings.Active;

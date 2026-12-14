@@ -5,7 +5,7 @@ namespace LenzDev.EditorCustomizer
 {
     // This file can live in either the Runtime or Editor folder (since we display it in the
     // Inspector, the ScriptableObject itself shouldn't depend on Editor, but the attribute isn't Editor-only).
-    [CreateAssetMenu(fileName = "New Color Palette", menuName = "Editor Customizer/Color Palette")]
+    [CreateAssetMenu(fileName = "New Color Palette", menuName = "LenzDev/Editor Enhancer/Color Palette")]
     public class ColorPaletteAsset : ScriptableObject
     {
         // Slightly transparent (100/255) rather than fully opaque - these are meant to read as
