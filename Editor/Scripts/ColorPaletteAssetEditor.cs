@@ -31,7 +31,10 @@ namespace LenzDev.EditorCustomizer
         // Kept short - GUILayout.Toolbar clips rather than shrinks text in a narrow docked Inspector.
         private static readonly string[] TabNames =
         {
-            "Colors", "Icons", "Project", "Hierarchy", "Stats"
+            "Colors", "Icons", "Project", "Hierarchy", "Stats",
+#if UNITY_EDITOR_WIN
+            "Window",
+#endif
         };
 
         // Static so the selected tab survives Editor instance recreation on selection change.
@@ -234,6 +237,9 @@ namespace LenzDev.EditorCustomizer
                 case 2: DrawProjectWindowTab(); break;
                 case 3: DrawHierarchyWindowTab(); break;
                 case 4: DrawFolderStatsTab(palette); break;
+#if UNITY_EDITOR_WIN
+                case 5: DrawWindowTab(); break;
+#endif
             }
 
             EditorGUILayout.Space(4);
@@ -486,6 +492,46 @@ namespace LenzDev.EditorCustomizer
 
             EditorGUILayout.EndVertical();
         }
+
+#if UNITY_EDITOR_WIN
+        // The main window's Windows-drawn chrome. Every option applies immediately; no restart.
+        private void DrawWindowTab()
+        {
+            EditorGuiKit.BeginCard(_sectionStyle, CardBackgroundColor, CardBorder, CardRadius);
+            DrawSectionHeader("Window Chrome", "Windows only. Changes apply immediately.");
+
+            bool darkTitleBars = EditorGUILayout.Toggle(
+                new GUIContent("Dark Title Bars", "Draws Windows' title bars and drop-down menus dark, following Unity's theme."),
+                WindowsDarkChrome.Enabled);
+            if (darkTitleBars != WindowsDarkChrome.Enabled)
+                WindowsDarkChrome.Enabled = darkTitleBars;
+
+#if UNITY_6000_3_OR_NEWER
+            bool menusInToolbar = EditorGUILayout.Toggle(
+                new GUIContent("Menus in Toolbar", "Moves File, Edit, Assets... from the light Windows menu strip onto Unity's toolbar."),
+                WindowsMenuInToolbar.Enabled);
+            if (menusInToolbar != WindowsMenuInToolbar.Enabled)
+                WindowsMenuInToolbar.Enabled = menusInToolbar;
+
+            bool windowButtons = EditorGUILayout.Toggle(
+                new GUIContent("Window Buttons in Toolbar", "Removes the title bar and puts minimize, maximize and close on the toolbar. Drag an empty part of the toolbar to move the window; double-click it to maximize."),
+                WindowsTitleBarInToolbar.Enabled);
+            if (windowButtons != WindowsTitleBarInToolbar.Enabled)
+                WindowsTitleBarInToolbar.Enabled = windowButtons;
+
+            bool spacing = EditorGUILayout.Toggle(
+                new GUIContent("Toolbar Spacing", "Adds a little room between the toolbar and the panels below it."),
+                MainToolbarSpacing.Enabled);
+            if (spacing != MainToolbarSpacing.Enabled)
+                MainToolbarSpacing.Enabled = spacing;
+            EditorGUILayout.LabelField("Together with Menus in Toolbar, the toolbar becomes the window's only top bar. Windows 11's snap-layout flyout isn't available on the maximize button; dragging to a screen edge still snaps.", _subtitleStyle);
+#else
+            EditorGUILayout.LabelField("Menus and window buttons in the toolbar need Unity 6.3 or newer.", _subtitleStyle);
+#endif
+
+            EditorGUILayout.EndVertical();
+        }
+#endif
 
         private void DrawFolderStatsTab(ColorPaletteAsset palette)
         {
